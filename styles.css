@@ -25,7 +25,7 @@ a:hover { text-decoration-thickness: 3px; }
 #relief { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; display: none; } .gl #relief { display: block; }
 #probe { position: fixed; z-index: 3; left: 0; top: 0; padding: 0 0 0 10px; margin-top: -44px; height: 44px; border-left: 1.5px solid; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; } #probe.on { opacity: 1; }
 
-.bar { position: fixed; z-index: 5; inset: 0 0 auto; color: var(--ink); transition: transform .5s var(--out), color .4s; } .bar.solid { background: var(--now, var(--ground)); } .bar.away:not(:focus-within) { transform: translateY(-105%); }
+.bar { position: fixed; z-index: 5; inset: 0 0 auto; color: var(--ink); transition: transform .5s var(--out), color .4s; } .bar.solid { background: var(--now, var(--ground)); } .bar.half { background: linear-gradient(90deg, var(--now, var(--ground)) 44%, transparent 58%); } .bar.away:not(:focus-within) { transform: translateY(-105%); }
 .bar nav { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 30px); padding: 12px var(--m); font-size: 15px; font-weight: 500; }
 .bar a { display: flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; } .bar a span { white-space: pre; } .bar a:hover, .bar a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; } .bar .mark { margin-right: auto; font-weight: 600; } .bar .mark[aria-current] { text-decoration: none; }
 
@@ -48,6 +48,8 @@ html.flat .pins { display: none; }
 .tell { padding: 34vh var(--m) 56vh; } .tell > div { max-width: clamp(280px, 28vw, 430px); } .tell > div + div { margin-top: 15vh; }
 .tell .num { font-size: clamp(44px, 4.2vw, 68px); font-weight: 500; font-stretch: 80%; line-height: .95; letter-spacing: -.02em; margin-bottom: 8px; }
 .tell h3 { font-size: 24px; font-stretch: 88%; } .tell h3 + * { margin-top: 8px; }
+.broad { min-height: 100vh; min-height: 100svh; padding-block: 18vh; } .broad > div { max-width: min(46vw, 800px); } .broad > div + div { margin-top: 36px; } .broad > .far { margin-top: 15vh; }
+.broad .rows > li, .broad .rows > div { grid-template-columns: 8.5em minmax(0, 1fr); }
 .go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; } .go:hover { text-decoration: underline; }
 .jump { display: grid; justify-items: start; margin-top: 14px; } .jump a { display: inline-flex; min-height: 44px; align-items: center; font-size: 20px; }
 
@@ -95,9 +97,10 @@ main { position: relative; transition: opacity .22s cubic-bezier(.55, .06, .68, 
   .result { grid-row: 3; grid-column: 1; justify-self: start; text-align: left; margin-bottom: 14px; } .say { grid-row: 4; } .result b { font-size: 44px; }
   .words, .fig, .grid.flip .words, .grid.flip .fig, .wide { grid-column: 1 / -1; grid-row: auto; } .grid { gap: 32px 0; }
   .tell { padding: 44vh var(--m) 110px; padding-top: 44svh; } .tell > div { max-width: 34em; } .tell > div + div { margin-top: 48px; }
+  .bar.half { background: none; } .broad { min-height: 94svh; padding-bottom: 40px; } .broad + .broad:not(:last-child) { padding-top: 56px; } .broad > div { max-width: 34em; } .broad > div + div { margin-top: 26px; } .broad > .far { margin-top: 48px; }
   .hero .hold { grid-template-rows: auto auto 1fr; } .hero .say { grid-row: 2; align-self: start; margin-top: 18px; } .hero .links { margin-top: 10px; gap: 0 20px; } .me { left: 50%; height: 62%; }
   .pins.roomy { display: none; } .photos { grid-template-columns: minmax(0, 1fr); } .slot, .slot.long { grid-column: auto; aspect-ratio: 4 / 3; }
-  .rows > li, .rows > div { grid-template-columns: minmax(0, 1fr); } .pins span { font-size: 14px; }
+  .broad:last-child .rows > div { grid-template-columns: 6em minmax(0, 1fr) !important; } .rows > li, .rows > div, .broad .rows > li, .broad .rows > div { grid-template-columns: minmax(0, 1fr); } .pins span { font-size: 14px; }
 }
 @media (max-width: 420px) { .bar a span { display: none; } }
 @media (max-width: 350px) { .bar nav { gap: 0 7px; padding-inline: 16px; } }
