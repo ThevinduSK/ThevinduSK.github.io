@@ -1,0 +1,16 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Dev tooling only. The site itself is static and needs no build.",
+  "scripts": {
+    "start": "node tools/serve.mjs . 8000",
+    "test": "node --test tools/",
+    "stamp": "node tools/stamp.mjs",
+    "stills": "node tools/stills.mjs",
+    "clearance": "node tools/clearance.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "24.43.1"
+  }
+}

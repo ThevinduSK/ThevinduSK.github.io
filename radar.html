@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="flat" data-tone="marigold">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar: Thevindu Kalubowila</title>
+  <meta name="description" content="A software-defined pulsed-Doppler radar receiver, stage by stage: matched filter, canceller, Doppler bank, threshold and tracks, with measured detection, false alarms and timing.">
+  <meta name="theme-color" content="#D8A03C">
+  <link rel="canonical" href="https://thevindusk.github.io/radar.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radar: Thevindu Kalubowila">
+  <meta property="og:description" content="A software-defined pulsed-Doppler radar receiver, stage by stage: matched filter, canceller, Doppler bank, threshold and tracks, with measured detection, false alarms and timing.">
+  <meta property="og:url" content="https://thevindusk.github.io/radar.html">
+  <meta property="og:image" content="https://thevindusk.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=57843b01">
+  <script>document.documentElement.className = 'js'</script>
+  <script type="importmap">{"imports":{"./js/relief.js":"./js/relief.js?v=57843b01"}}</script>
+  <script type="module" src="js/app.js?v=57843b01" onerror="document.documentElement.className = 'flat'"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="relief" aria-hidden="true"></canvas>
+<header class="bar" data-tone="marigold">
+  <nav aria-label="Pages">
+    <a class="mark" href="index.html">Thevindu Kalubowila</a>
+    <a href="index.html">Home</a>
+    <a href="research.html" aria-current="true">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="leadership.html">Leadership</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<section class="stage" data-set="radar" data-layer="0" data-tone="marigold" data-cam="wide" data-clear="radar team and Air Force">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/radar-1-n.webp"><img src="assets/stills/radar-1.webp" width="1440" height="810" loading="lazy" alt="Raw echoes: long ridges, overlapping, around a circle."></picture>
+    <h1 class="big"><span class="l"><span>Pulsed-Doppler</span></span> <span class="l"><span>radar</span></span></h1>
+    <div class="say"><p>Our final-year group is building a software-defined radar receiver with the Sri Lanka Air Force. Scroll to run one antenna turn through it.</p><p><a href="#results">Skip to the results</a></p></div>
+    <p class="result"><b>3 km</b><span>length of one long-pulse echo.<br>Simulated scene, one antenna turn, run through our receiver code</span></p>
+  </div>
+</section>
+<section class="stage" data-set="radar" data-layer="1" data-tone="marigold" data-cam="wide" data-clear="radar team and Air Force">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/radar-2-n.webp"><img src="assets/stills/radar-2.webp" width="1440" height="810" loading="lazy" alt="The ridges have shrunk to sharp peaks."></picture>
+    <h2 class="big"><span class="l"><span>Matched</span></span> <span class="l"><span>filter</span></span></h2>
+    <div class="say"><p>Correlating each echo with the chirp we sent squeezes it to a point. Targets that overlapped now stand apart.</p></div>
+    <p class="result"><b>3 km to 15 m</b><span>theory for a 10 MHz chirp</span></p>
+  </div>
+</section>
+<section class="stage" data-set="radar" data-layer="2" data-tone="marigold" data-cam="wide" data-clear="radar team and Air Force">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/radar-3-n.webp"><img src="assets/stills/radar-3.webp" width="1440" height="810" loading="lazy" alt="Most of the peaks near the centre are much lower."></picture>
+    <h2 class="big"><span class="l"><span>Canceller</span></span></h2>
+    <div class="say"><p>The ground does not move, so subtracting one pulse from the next takes most of it away. The long ridge that is left is a jammer.</p></div>
+  </div>
+</section>
+<section class="stage" data-set="radar" data-layer="3" data-tone="marigold" data-cam="wide" data-clear="radar team and Air Force">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/radar-4-n.webp"><img src="assets/stills/radar-4.webp" width="1440" height="810" loading="lazy" alt="Five clear peaks and some low clutter. The jammer ridge has gone."></picture>
+    <h2 class="big"><span class="l"><span>Doppler</span></span> <span class="l"><span>bank</span></span></h2>
+    <div class="say"><p>Filters across the pulses sort echoes by speed. Height is now judged against the noise on each bearing, so the jammer drops out. A weak target on that bearing could too.</p></div>
+  </div>
+</section>
+<section class="stage" data-set="radar" data-layer="4" data-tone="marigold" data-cam="tracks" data-clear="radar team and Air Force">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/radar-5-n.webp"><img src="assets/stills/radar-5.webp" width="1440" height="810" loading="lazy" alt="Small marks where a cell passed the threshold."></picture>
+    <h2 class="big"><span class="l"><span>Threshold</span></span></h2>
+    <div class="say"><p>Each cell is judged against its own neighbours. Most false detections sit within 9 km, where the ground echo is strongest.</p></div>
+    <p class="result"><b>225</b><span>detections in one turn.<br>57 are on the six targets</span></p>
+  </div>
+</section>
+<section class="stage last" data-set="radar" data-layer="5" data-tone="marigold" data-cam="tracks" data-clear="radar team and Air Force">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/radar-6-n.webp"><img src="assets/stills/radar-6.webp" width="1440" height="810" loading="lazy" alt="Six peaks, labelled with range and speed."></picture>
+    <h2 class="big"><span class="l"><span>Tracks</span></span></h2>
+    <div class="say"><p>Over four turns the tracker keeps what moves like an object and drops the rest.</p></div>
+    <p class="result"><b>74 to 6</b><span>plots became six tracks. About 50 of the plots<br>were false, and none of the tracks</span></p>
+    <ul class="pins" aria-hidden="true"><li data-r="0.860" data-az="45.4"><span>20.6 km<br>+217.3 m/s</span></li><li data-r="0.342" data-az="120.7"><span>8.2 km<br>−25.9 m/s</span></li><li data-r="0.203" data-az="200.4"><span>4.9 km<br>+11.6 m/s</span></li><li data-r="0.556" data-az="250.7"><span>13.4 km<br>−149.9 m/s</span></li><li data-r="0.141" data-az="10.8"><span>3.4 km<br>+15.2 m/s</span></li><li data-r="0.631" data-az="307.4"><span>15.1 km<br>−13.4 m/s</span></li></ul>
+  </div>
+</section>
+<section class="sheet" data-tone="marigold" data-clear="radar team and Air Force" id="results">
+  <p class="wide" data-rise>My part is the tagged signal source, the Doppler filter bank, the threshold, the recorded scenarios and the tracking.</p>
+  <p class="src" data-rise>In the scene above, positions come from the data, and so do heights, except on the tracks. Peaks are drawn wider than they are, or you could not see them.</p>
+<div class="grid"></div>
+  <div class="grid">
+    <div class="words" data-rise><h2>Detection follows theory</h2><p>I put targets of known strength into the receiver and counted how often the threshold found them. Every point is within 0.04 of the textbook curve.</p></div>
+    <figure class="fig" data-rise><svg class="w" viewBox="0 0 760 420" role="img" aria-label="Chance of detection against signal to noise ratio. The measured dots lie on the theory lines, for a steady echo and for a fading one." data-read="[[75.4,&quot;4.8 dB: steady 0%, fading 1%&quot;],[133.8,&quot;6.8 dB: steady 3%, fading 4%&quot;],[192.3,&quot;8.8 dB: steady 7%, fading 12%&quot;],[250.8,&quot;10.8 dB: steady 23%, fading 29%&quot;],[309.2,&quot;12.8 dB: steady 65%, fading 43%&quot;],[367.7,&quot;14.8 dB: steady 95%, fading 58%&quot;],[423.2,&quot;16.7 dB: steady 100%, fading 73%&quot;],[481.7,&quot;18.7 dB: steady 100%, fading 81%&quot;],[540.2,&quot;20.7 dB: steady 100%, fading 88%&quot;],[598.6,&quot;22.7 dB: steady 100%, fading 94%&quot;],[657.1,&quot;24.7 dB: steady 100%, fading 96%&quot;],[715.5,&quot;26.7 dB: steady 100%, fading 97%&quot;]]" data-box="34,372"><path class="ax" d="M52 372.0H736"/><text x="42" y="377.0" text-anchor="end">0</text><path class="ax" d="M52 287.5H736"/><text x="42" y="292.5" text-anchor="end">25%</text><path class="ax" d="M52 203.0H736"/><text x="42" y="208.0" text-anchor="end">50%</text><path class="ax" d="M52 118.5H736"/><text x="42" y="123.5" text-anchor="end">75%</text><path class="ax" d="M52 34.0H736"/><text x="42" y="39.0" text-anchor="end">100%</text><text x="81.2" y="396" text-anchor="middle">5</text><text x="227.4" y="396" text-anchor="middle">10</text><text x="373.5" y="396" text-anchor="middle">15</text><text x="519.7" y="396" text-anchor="middle">20</text><text x="665.8" y="396" text-anchor="middle">25</text><text x="42" y="14">Detected</text><text x="736" y="418" text-anchor="end">Signal to noise, dB</text><path class="ln" d="M75.4 372.0L133.8 368.6L192.3 355.1L250.8 301.0L309.2 165.8L367.7 50.9L423.2 34.0L481.7 34.0L540.2 34.0L598.6 34.0L657.1 34.0L715.5 34.0"/><path class="ln dash" d="M75.4 365.2L133.8 355.1L192.3 328.1L250.8 284.1L309.2 233.4L367.7 179.3L423.2 138.8L481.7 105.0L540.2 81.3L598.6 64.4L657.1 54.3L715.5 47.5"/><circle class="pt" cx="75.4" cy="372.0" r="4.5"/><circle class="pt" cx="133.8" cy="361.9" r="4.5"/><circle class="pt" cx="192.3" cy="348.3" r="4.5"/><circle class="pt" cx="250.8" cy="294.3" r="4.5"/><circle class="pt" cx="309.2" cy="152.3" r="4.5"/><circle class="pt" cx="367.7" cy="50.9" r="4.5"/><circle class="pt" cx="423.2" cy="34.0" r="4.5"/><circle class="pt" cx="481.7" cy="34.0" r="4.5"/><circle class="pt" cx="540.2" cy="34.0" r="4.5"/><circle class="pt" cx="598.6" cy="34.0" r="4.5"/><circle class="pt" cx="657.1" cy="34.0" r="4.5"/><circle class="pt" cx="715.5" cy="34.0" r="4.5"/><text x="288.8" y="128.6" text-anchor="end">Steady echo</text><circle class="ring" cx="75.4" cy="368.6" r="4.5"/><circle class="ring" cx="133.8" cy="358.5" r="4.5"/><circle class="ring" cx="192.3" cy="331.4" r="4.5"/><circle class="ring" cx="250.8" cy="274.0" r="4.5"/><circle class="ring" cx="309.2" cy="226.7" r="4.5"/><circle class="ring" cx="367.7" cy="176.0" r="4.5"/><circle class="ring" cx="423.2" cy="125.3" r="4.5"/><circle class="ring" cx="481.7" cy="98.2" r="4.5"/><circle class="ring" cx="540.2" cy="74.6" r="4.5"/><circle class="ring" cx="598.6" cy="54.3" r="4.5"/><circle class="ring" cx="657.1" cy="47.5" r="4.5"/><circle class="ring" cx="715.5" cy="44.1" r="4.5"/><text x="443.7" y="162.4" text-anchor="start">Fading echo</text></svg><svg class="n" viewBox="0 0 360 360" role="img" aria-label="Chance of detection against signal to noise ratio. The measured dots lie on the theory lines, for a steady echo and for a fading one." data-read="[[62.1,&quot;4.8 dB: steady 0%, fading 1%&quot;],[87.4,&quot;6.8 dB: steady 3%, fading 4%&quot;],[112.7,&quot;8.8 dB: steady 7%, fading 12%&quot;],[138.0,&quot;10.8 dB: steady 23%, fading 29%&quot;],[163.3,&quot;12.8 dB: steady 65%, fading 43%&quot;],[188.6,&quot;14.8 dB: steady 95%, fading 58%&quot;],[212.6,&quot;16.7 dB: steady 100%, fading 73%&quot;],[237.9,&quot;18.7 dB: steady 100%, fading 81%&quot;],[263.2,&quot;20.7 dB: steady 100%, fading 88%&quot;],[288.5,&quot;22.7 dB: steady 100%, fading 94%&quot;],[313.8,&quot;24.7 dB: steady 100%, fading 96%&quot;],[339.1,&quot;26.7 dB: steady 100%, fading 97%&quot;]]" data-box="34,312"><path class="ax" d="M52 312.0H348"/><text x="42" y="317.0" text-anchor="end">0</text><path class="ax" d="M52 242.5H348"/><text x="42" y="247.5" text-anchor="end">25%</text><path class="ax" d="M52 173.0H348"/><text x="42" y="178.0" text-anchor="end">50%</text><path class="ax" d="M52 103.5H348"/><text x="42" y="108.5" text-anchor="end">75%</text><path class="ax" d="M52 34.0H348"/><text x="42" y="39.0" text-anchor="end">100%</text><text x="64.6" y="336" text-anchor="middle">5</text><text x="127.9" y="336" text-anchor="middle">10</text><text x="191.1" y="336" text-anchor="middle">15</text><text x="254.4" y="336" text-anchor="middle">20</text><text x="317.6" y="336" text-anchor="middle">25</text><text x="0" y="14">Detected</text><text x="348" y="358" text-anchor="end">Signal to noise, dB</text><path class="ln" d="M62.1 312.0L87.4 309.2L112.7 298.1L138.0 253.6L163.3 142.4L188.6 47.9L212.6 34.0L237.9 34.0L263.2 34.0L288.5 34.0L313.8 34.0L339.1 34.0"/><path class="ln dash" d="M62.1 306.4L87.4 298.1L112.7 275.9L138.0 239.7L163.3 198.0L188.6 153.5L212.6 120.2L237.9 92.4L263.2 72.9L288.5 59.0L313.8 50.7L339.1 45.1"/><circle class="pt" cx="62.1" cy="312.0" r="4.5"/><circle class="pt" cx="87.4" cy="303.7" r="4.5"/><circle class="pt" cx="112.7" cy="292.5" r="4.5"/><circle class="pt" cx="138.0" cy="248.1" r="4.5"/><circle class="pt" cx="163.3" cy="131.3" r="4.5"/><circle class="pt" cx="188.6" cy="47.9" r="4.5"/><circle class="pt" cx="212.6" cy="34.0" r="4.5"/><circle class="pt" cx="237.9" cy="34.0" r="4.5"/><circle class="pt" cx="263.2" cy="34.0" r="4.5"/><circle class="pt" cx="288.5" cy="34.0" r="4.5"/><circle class="pt" cx="313.8" cy="34.0" r="4.5"/><circle class="pt" cx="339.1" cy="34.0" r="4.5"/><text x="145.6" y="106.3" text-anchor="end">Steady echo</text><circle class="ring" cx="62.1" cy="309.2" r="4.5"/><circle class="ring" cx="87.4" cy="300.9" r="4.5"/><circle class="ring" cx="112.7" cy="278.6" r="4.5"/><circle class="ring" cx="138.0" cy="231.4" r="4.5"/><circle class="ring" cx="163.3" cy="192.5" r="4.5"/><circle class="ring" cx="188.6" cy="150.8" r="4.5"/><circle class="ring" cx="212.6" cy="109.1" r="4.5"/><circle class="ring" cx="237.9" cy="86.8" r="4.5"/><circle class="ring" cx="263.2" cy="67.4" r="4.5"/><circle class="ring" cx="288.5" cy="50.7" r="4.5"/><circle class="ring" cx="313.8" cy="45.1" r="4.5"/><circle class="ring" cx="339.1" cy="42.3" r="4.5"/><text x="206.3" y="167.4" text-anchor="start">Fading echo</text></svg><figcaption class="src">Dots are measured, lines are theory. 319 looks per target, simulated.</figcaption><details><summary>The numbers as a table</summary><table><caption class="sr">Measured and theoretical detection probability</caption><thead><tr><th scope="col">Signal to noise</th><th scope="col">Steady</th><th scope="col">Theory</th><th scope="col">Fading</th><th scope="col">Theory</th></tr></thead><tbody><tr><td>4.8 dB</td><td>0.00</td><td>0.00</td><td>0.01</td><td>0.02</td></tr><tr><td>6.8 dB</td><td>0.03</td><td>0.01</td><td>0.04</td><td>0.05</td></tr><tr><td>8.8 dB</td><td>0.07</td><td>0.05</td><td>0.12</td><td>0.13</td></tr><tr><td>10.8 dB</td><td>0.23</td><td>0.21</td><td>0.29</td><td>0.26</td></tr><tr><td>12.8 dB</td><td>0.65</td><td>0.61</td><td>0.43</td><td>0.41</td></tr><tr><td>14.8 dB</td><td>0.95</td><td>0.95</td><td>0.58</td><td>0.57</td></tr><tr><td>16.7 dB</td><td>1.00</td><td>1.00</td><td>0.73</td><td>0.69</td></tr><tr><td>18.7 dB</td><td>1.00</td><td>1.00</td><td>0.81</td><td>0.79</td></tr><tr><td>20.7 dB</td><td>1.00</td><td>1.00</td><td>0.88</td><td>0.86</td></tr><tr><td>22.7 dB</td><td>1.00</td><td>1.00</td><td>0.94</td><td>0.91</td></tr><tr><td>24.7 dB</td><td>1.00</td><td>1.00</td><td>0.96</td><td>0.94</td></tr><tr><td>26.7 dB</td><td>1.00</td><td>1.00</td><td>0.97</td><td>0.96</td></tr></tbody></table></details></figure>
+  </div>
+  <div class="grid flip">
+    <div class="words" data-rise><h2>Too many false alarms</h2><p>We designed for 0.20 false alarms per burst and got 1.30. We sample a 10 MHz chirp at 20 MHz, so the noise in neighbouring cells is 64% correlated and the threshold comes out too low.</p><p>Taking training cells two apart fixes it.</p></div>
+    <figure class="fig" data-rise><svg class="w" viewBox="0 0 760 208" role="img" aria-label="False alarms per burst: designed 0.20, first version 1.30, training cells two apart 0.15"><text x="0" y="16">Designed</text><path class="pt" d="M0 26h96.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="112.0" y="47">0.20</text><text x="0" y="90">First version</text><path class="pt" d="M0 100h646.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="662.0" y="121">1.30</text><text x="0" y="164">Training cells two apart</text><path class="pt" d="M0 174h71.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="87.0" y="195">0.15</text></svg><svg class="n" viewBox="0 0 360 208" role="img" aria-label="False alarms per burst: designed 0.20, first version 1.30, training cells two apart 0.15"><text x="0" y="16">Designed</text><path class="pt" d="M0 26h34.5q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="50.5" y="47">0.20</text><text x="0" y="90">First version</text><path class="pt" d="M0 100h246.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="262.0" y="121">1.30</text><text x="0" y="164">Training cells two apart</text><path class="pt" d="M0 174h24.8q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="40.8" y="195">0.15</text></svg><figcaption class="src">False alarms per burst of pulses, simulated noise.</figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="words" data-rise><h2>Six targets, six tracks</h2><p>At one of our two pulse rates the fastest looks like still ground. The other leaves several possible speeds, and its change in range picks the right one.</p></div>
+    <figure class="fig" data-rise><table><caption class="sr">True and tracked radial speed</caption><thead><tr><th scope="col">Range</th><th scope="col">Bearing</th><th scope="col">True speed</th><th scope="col">Tracked</th></tr></thead><tbody><tr><td>20.6 km</td><td>45°</td><td>+217.7 m/s</td><td>+217.3 m/s</td></tr><tr><td>8.2 km</td><td>121°</td><td>−25.0 m/s</td><td>−25.9 m/s</td></tr><tr><td>4.9 km</td><td>200°</td><td>+12.0 m/s</td><td>+11.6 m/s</td></tr><tr><td>13.4 km</td><td>251°</td><td>−149.1 m/s</td><td>−149.9 m/s</td></tr><tr><td>3.4 km</td><td>11°</td><td>+15.0 m/s</td><td>+15.2 m/s</td></tr><tr><td>15.1 km</td><td>307°</td><td>−13.4 m/s</td><td>−13.4 m/s</td></tr></tbody></table><figcaption class="src">Range and bearing at the last look. The track at 307° was still tentative. Simulated.</figcaption></figure>
+  </div>
+  <div class="grid flip">
+    <div class="words" data-rise><h2>Not yet real time</h2><p>A burst arrives every 8.9 ms and takes 26.3 ms to process. The longest stage is the threshold on the long pulse, at 10.3 ms, so that is where to cut first. Some stages overlap.</p></div>
+    <figure class="fig" data-rise><svg class="w" viewBox="0 0 760 208" role="img" aria-label="Time to process one burst: 26.3 milliseconds, against 8.9 available"><text x="0" y="16">Until the next burst</text><path class="pt" d="M0 26h216.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="232.0" y="47">8.9 ms</text><text x="0" y="90">Processing one burst</text><path class="pt" d="M0 100h646.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="662.0" y="121">26.3 ms</text><text x="0" y="164">Longest stage, the long-pulse threshold</text><path class="pt" d="M0 174h250.6q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="266.6" y="195">10.3 ms</text></svg><svg class="n" viewBox="0 0 360 208" role="img" aria-label="Time to process one burst: 26.3 milliseconds, against 8.9 available"><text x="0" y="16">Until the next burst</text><path class="pt" d="M0 26h80.6q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="96.6" y="47">8.9 ms</text><text x="0" y="90">Processing one burst</text><path class="pt" d="M0 100h246.0q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="262.0" y="121">26.3 ms</text><text x="0" y="164">Longest stage, the long-pulse threshold</text><path class="pt" d="M0 174h93.9q4 0 4 4v14q0 4 -4 4H0z"/><text class="n" x="109.9" y="195">10.3 ms</text></svg><figcaption class="src">Median of five runs.</figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="words" data-rise><h2>On the bench</h2><p>The team has also put a bladeRF in the signal path, with the processing on a computer and no tracker. Over a short wireless link, 18 bursts went through without a failure or a retry.</p><p>The echoes in them are simulated. Real targets have not been tried.</p></div>
+    <figure class="fig" data-rise><img src="assets/images/radar/bench.webp" width="550" height="760" loading="lazy" alt="A bladeRF board with two small antennas on a desk." style="max-width:440px"><figcaption class="src">Team test, 14 December 2026.</figcaption></figure>
+  </div>
+</section>
+<section class="sheet" data-tone="haze" aria-label="Next page">
+  <a class="next" href="mesh.html"><span>Next</span><b>LoRaWAN mesh</b></a>
+  <footer class="foot"><p class="links"><a href="mailto:thevindukalubowila123@gmail.com">thevindukalubowila123@gmail.com</a> <a href="https://www.linkedin.com/in/thevindu-kalubowila/">LinkedIn</a> <a href="https://github.com/ThevinduSK">GitHub</a> <a href="https://www.instagram.com/thevindu_05/">Instagram</a></p><p class="links"><a href="index.html#contact">All contact details</a> <a href="assets/Thevindu_Kalubowila_CV.pdf">CV (PDF)</a></p></footer>
+</section>
+</main>
+<p id="probe" aria-hidden="true"></p>
+</body>
+</html>

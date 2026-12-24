@@ -1,50 +1,41 @@
-# Thevindu-Kalubowila.github.io
+# thevindusk.github.io
 
-Personal portfolio site for Thevindu Kalubowila, built as a static single-page website for GitHub Pages.
+Personal site of Thevindu Kalubowila. Static HTML, CSS and JavaScript modules, served by GitHub Pages from the root of `main`. There is no build step: push and it is live.
 
-## Structure
-
-- `index.html` contains the page content and section layout
-- `styles.css` contains the visual design and responsive behavior
-- `script.js` adds reveal animations, active navigation state, and the footer year
-- `assets/favicon.svg` contains the site icon
-- `assets/images/` contains profile photos, award photos, and other site images
-
-## Run locally
-
-You can preview the site locally with any simple static file server, for example:
+## Look at it locally
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000    # then open http://localhost:8000
 ```
 
-Then open `http://localhost:8000`.
+Opening a page straight from the disk will not work, because browsers block JavaScript modules on `file://`.
 
-## Publish with GitHub Pages
+## Where things are
 
-Because your GitHub username is `ThevinduSK` and this repository is named
-`Thevindu-Kalubowila.github.io`, this will publish as a project site at:
+| Path | What it is |
+|---|---|
+| `index.html`, `research.html`, `projects.html`, `leadership.html` | The pages in the menu. Contact details are at the end of Home |
+| `radar.html`, `mesh.html`, `high-altitude.html` | The full results of each research project, linked from Research. The menu is repeated in all seven pages |
+| `styles.css` | Layout, type and page colours |
+| `js/app.js` | Scrolling, page changes, camera and scene colours |
+| `js/relief.js` | Draws the relief (WebGL2) |
+| `assets/relief/` | The data behind each scene, as images: one row per direction, one column per distance, stages stacked from top to bottom |
+| `assets/stills/`, `assets/og.png` | Pictures of the scenes, for browsers without WebGL and for shared links |
+| `assets/Thevindu_Kalubowila_CV.pdf` | The CV. Replace the file, keep the name |
 
-`https://thevindusk.github.io/Thevindu-Kalubowila.github.io/`
+A scene is a `<section class="stage">`. `data-set` picks the data, `data-layer` the stage, `data-tone` the colours and `data-cam` the view. The scene turns as the page scrolls (`SPIN` in `js/app.js`). To fill a photo box on Leadership, put `<img src="..." alt="...">` in place of its text.
 
-If you want the site to live at the root user-site URL instead:
+## Commands
 
-`https://ThevinduSK.github.io/`
+These need Node 20 and `npm install`; the site itself does not.
 
-rename the repository to `ThevinduSK.github.io`.
+```bash
+npm test             # links, menus, scenes and version number
+npm run stamp        # after any change to CSS or JavaScript: gives returning visitors the new files
+npm run stills       # after any change to a scene (needs Google Chrome)
+npm run clearance    # lists what still needs approval (data-clear) or filling in (data-todo)
+```
 
-After pushing the files:
+## Credits
 
-1. Open the repository settings on GitHub.
-2. Go to the Pages section.
-3. Under "Build and deployment", set "Source" to "Deploy from a branch".
-4. Select the `main` branch and the `/(root)` folder.
-5. Click Save.
-6. Wait for the deployment to finish, then open the site URL above.
-
-## Images
-
-- Put your profile photo in `assets/images/profile/`
-- Put award photos in `assets/images/awards/`
-- Put project or lab photos in `assets/images/projects/`
-- The current hero image placeholder is `assets/images/profile/thevindu-portrait-placeholder.svg`
+City picture made with NVIDIA Sionna RT and its Munich scene, map data © OpenStreetMap contributors (ODbL). Special Gothic, SIL Open Font License, see `assets/fonts/LICENSES.txt`.

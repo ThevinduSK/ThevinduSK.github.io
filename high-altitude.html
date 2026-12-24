@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="flat" data-tone="high">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>High altitude: Thevindu Kalubowila</title>
+  <meta name="description" content="5,000 sensors served by one platform 30 km up, and a controller that learns which radio mode each should use: 13% less energy for the same delivery. Simulated.">
+  <meta name="theme-color" content="#2F4D78">
+  <link rel="canonical" href="https://thevindusk.github.io/high-altitude.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="High altitude: Thevindu Kalubowila">
+  <meta property="og:description" content="5,000 sensors served by one platform 30 km up, and a controller that learns which radio mode each should use: 13% less energy for the same delivery. Simulated.">
+  <meta property="og:url" content="https://thevindusk.github.io/high-altitude.html">
+  <meta property="og:image" content="https://thevindusk.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=57843b01">
+  <script>document.documentElement.className = 'js'</script>
+  <script type="importmap">{"imports":{"./js/relief.js":"./js/relief.js?v=57843b01"}}</script>
+  <script type="module" src="js/app.js?v=57843b01" onerror="document.documentElement.className = 'flat'"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="relief" aria-hidden="true"></canvas>
+<header class="bar" data-tone="high">
+  <nav aria-label="Pages">
+    <a class="mark" href="index.html">Thevindu Kalubowila</a>
+    <a href="index.html">Home</a>
+    <a href="research.html" aria-current="true">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="leadership.html">Leadership</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<section class="stage" data-set="haps" data-layer="0" data-tone="high" data-cam="haps" data-clear="research supervisor">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/haps-1-n.webp"><img src="assets/stills/haps-1.webp" width="1440" height="810" loading="lazy" alt="Most of the disc stands at one height: nearly every sensor uses the same costly mode."></picture>
+    <h1 class="big"><span class="l"><span>High</span></span> <span class="l"><span>altitude</span></span></h1>
+    <div class="say"><p>One platform 30 km up serves 5,000 sensors across 161 km. Height here is the energy a sensor spends on each report.</p><p><a href="#results">Skip to the results</a></p></div>
+    <p class="result"><b>95 mJ</b><span>per delivered report at the start,<br>from a cautious distance table. Simulated</span></p>
+  </div>
+</section>
+<section class="stage" data-set="haps" data-layer="1" data-tone="high" data-cam="haps" data-clear="research supervisor">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/haps-2-n.webp"><img src="assets/stills/haps-2.webp" width="1440" height="810" loading="lazy" alt="Low gaps open up as sensors move to cheaper modes."></picture>
+    <h2 class="big"><span class="l"><span>Learning</span></span></h2>
+    <div class="say"><p>Each hour the server looks only at what arrived, updates its picture of every link, and moves at most a tenth of the sensors.</p></div>
+  </div>
+</section>
+<section class="stage last" data-set="haps" data-layer="2" data-tone="high" data-cam="haps" data-clear="research supervisor">
+  <div class="hold">
+    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/haps-3-n.webp"><img src="assets/stills/haps-3.webp" width="1440" height="810" loading="lazy" alt="A mixed field, much of it low."></picture>
+    <h2 class="big"><span class="l"><span>Settled</span></span></h2>
+    <div class="say"><p>Sensors with good links use short, cheap LoRa. Weak links keep LR-FHSS, which survives crowding but costs more.</p></div>
+    <p class="result"><b>70 mJ</b><span>per delivered report, five hours later.<br>95.5% arrive, against a 95% target</span></p>
+  </div>
+</section>
+<section class="sheet" data-tone="high" data-clear="research supervisor" id="results">
+  <div class="grid">
+    <div class="words" data-rise><h2>13% less energy</h2><p>A fixed table that picks the mode by distance, with the same safety margin, delivers the same 95.5% and needs 80.4 mJ per report. Learning each link brings that to 70.1 mJ.</p></div>
+    <figure class="fig" data-rise><svg class="w" viewBox="0 0 760 420" role="img" aria-label="Energy per delivered report over fourteen hourly rounds. The learning controller starts at 95 millijoules and settles at 70. The fixed table stays at 80." data-read="[[67.1,&quot;Hour 0: 94.6 mJ, table 80.4 mJ&quot;],[117.4,&quot;Hour 1: 97.3 mJ, table 80.5 mJ&quot;],[167.7,&quot;Hour 2: 89.9 mJ, table 80.3 mJ&quot;],[218.0,&quot;Hour 3: 81.2 mJ, table 80.3 mJ&quot;],[268.3,&quot;Hour 4: 73.9 mJ, table 80.4 mJ&quot;],[318.6,&quot;Hour 5: 71.0 mJ, table 80.4 mJ&quot;],[368.9,&quot;Hour 6: 71.0 mJ, table 80.4 mJ&quot;],[419.1,&quot;Hour 7: 71.0 mJ, table 80.4 mJ&quot;],[469.4,&quot;Hour 8: 70.6 mJ, table 80.4 mJ&quot;],[519.7,&quot;Hour 9: 70.2 mJ, table 80.4 mJ&quot;],[570.0,&quot;Hour 10: 70.3 mJ, table 80.3 mJ&quot;],[620.3,&quot;Hour 11: 70.0 mJ, table 80.4 mJ&quot;],[670.6,&quot;Hour 12: 70.1 mJ, table 80.4 mJ&quot;],[720.9,&quot;Hour 13: 70.1 mJ, table 80.4 mJ&quot;]]" data-box="34,372"><path class="ax" d="M52 372.0H736"/><text x="42" y="377.0" text-anchor="end">0</text><path class="ax" d="M52 291.5H736"/><text x="42" y="296.5" text-anchor="end">25</text><path class="ax" d="M52 211.0H736"/><text x="42" y="216.0" text-anchor="end">50</text><path class="ax" d="M52 130.6H736"/><text x="42" y="135.6" text-anchor="end">75</text><path class="ax" d="M52 50.1H736"/><text x="42" y="55.1" text-anchor="end">100</text><text x="67.1" y="396" text-anchor="middle">0</text><text x="167.7" y="396" text-anchor="middle">2</text><text x="268.3" y="396" text-anchor="middle">4</text><text x="368.9" y="396" text-anchor="middle">6</text><text x="469.4" y="396" text-anchor="middle">8</text><text x="570.0" y="396" text-anchor="middle">10</text><text x="670.6" y="396" text-anchor="middle">12</text><text x="42" y="14">mJ per delivered report</text><text x="736" y="418" text-anchor="end">Hours since the start</text><path class="ln" d="M67.1 67.3L117.4 58.7L167.7 82.7L218.0 110.6L268.3 134.2L318.6 143.4L368.9 143.6L419.1 143.5L469.4 144.7L519.7 146.0L570.0 145.6L620.3 146.6L670.6 146.4L720.9 146.2"/><circle class="pt" cx="67.1" cy="67.3" r="4.5"/><circle class="pt" cx="117.4" cy="58.7" r="4.5"/><circle class="pt" cx="167.7" cy="82.7" r="4.5"/><circle class="pt" cx="218.0" cy="110.6" r="4.5"/><circle class="pt" cx="268.3" cy="134.2" r="4.5"/><circle class="pt" cx="318.6" cy="143.4" r="4.5"/><circle class="pt" cx="368.9" cy="143.6" r="4.5"/><circle class="pt" cx="419.1" cy="143.5" r="4.5"/><circle class="pt" cx="469.4" cy="144.7" r="4.5"/><circle class="pt" cx="519.7" cy="146.0" r="4.5"/><circle class="pt" cx="570.0" cy="145.6" r="4.5"/><circle class="pt" cx="620.3" cy="146.6" r="4.5"/><circle class="pt" cx="670.6" cy="146.4" r="4.5"/><circle class="pt" cx="720.9" cy="146.2" r="4.5"/><text x="368.9" y="172.4" text-anchor="start">Learns each link</text><path class="ln dash" d="M67.1 113.3L117.4 113.0L167.7 113.5L218.0 113.4L268.3 113.1L318.6 113.2L368.9 113.3L419.1 113.3L469.4 113.3L519.7 113.2L570.0 113.4L620.3 113.1L670.6 113.3L720.9 113.3"/><text x="469.4" y="101.6" text-anchor="start">Fixed distance table</text></svg><svg class="n" viewBox="0 0 360 360" role="img" aria-label="Energy per delivered report over fourteen hourly rounds. The learning controller starts at 95 millijoules and settles at 70. The fixed table stays at 80." data-read="[[58.5,&quot;Hour 0: 94.6 mJ, table 80.4 mJ&quot;],[80.3,&quot;Hour 1: 97.3 mJ, table 80.5 mJ&quot;],[102.1,&quot;Hour 2: 89.9 mJ, table 80.3 mJ&quot;],[123.8,&quot;Hour 3: 81.2 mJ, table 80.3 mJ&quot;],[145.6,&quot;Hour 4: 73.9 mJ, table 80.4 mJ&quot;],[167.4,&quot;Hour 5: 71.0 mJ, table 80.4 mJ&quot;],[189.1,&quot;Hour 6: 71.0 mJ, table 80.4 mJ&quot;],[210.9,&quot;Hour 7: 71.0 mJ, table 80.4 mJ&quot;],[232.6,&quot;Hour 8: 70.6 mJ, table 80.4 mJ&quot;],[254.4,&quot;Hour 9: 70.2 mJ, table 80.4 mJ&quot;],[276.2,&quot;Hour 10: 70.3 mJ, table 80.3 mJ&quot;],[297.9,&quot;Hour 11: 70.0 mJ, table 80.4 mJ&quot;],[319.7,&quot;Hour 12: 70.1 mJ, table 80.4 mJ&quot;],[341.5,&quot;Hour 13: 70.1 mJ, table 80.4 mJ&quot;]]" data-box="34,312"><path class="ax" d="M52 312.0H348"/><text x="42" y="317.0" text-anchor="end">0</text><path class="ax" d="M52 245.8H348"/><text x="42" y="250.8" text-anchor="end">25</text><path class="ax" d="M52 179.6H348"/><text x="42" y="184.6" text-anchor="end">50</text><path class="ax" d="M52 113.4H348"/><text x="42" y="118.4" text-anchor="end">75</text><path class="ax" d="M52 47.2H348"/><text x="42" y="52.2" text-anchor="end">100</text><text x="58.5" y="336" text-anchor="middle">0</text><text x="102.1" y="336" text-anchor="middle">2</text><text x="145.6" y="336" text-anchor="middle">4</text><text x="189.1" y="336" text-anchor="middle">6</text><text x="232.6" y="336" text-anchor="middle">8</text><text x="276.2" y="336" text-anchor="middle">10</text><text x="319.7" y="336" text-anchor="middle">12</text><text x="0" y="14">mJ per delivered report</text><text x="348" y="358" text-anchor="end">Hours since the start</text><path class="ln" d="M58.5 61.4L80.3 54.3L102.1 74.0L123.8 97.0L145.6 116.4L167.4 124.0L189.1 124.1L210.9 124.1L232.6 125.1L254.4 126.1L276.2 125.8L297.9 126.6L319.7 126.5L341.5 126.3"/><circle class="pt" cx="58.5" cy="61.4" r="4.5"/><circle class="pt" cx="80.3" cy="54.3" r="4.5"/><circle class="pt" cx="102.1" cy="74.0" r="4.5"/><circle class="pt" cx="123.8" cy="97.0" r="4.5"/><circle class="pt" cx="145.6" cy="116.4" r="4.5"/><circle class="pt" cx="167.4" cy="124.0" r="4.5"/><circle class="pt" cx="189.1" cy="124.1" r="4.5"/><circle class="pt" cx="210.9" cy="124.1" r="4.5"/><circle class="pt" cx="232.6" cy="125.1" r="4.5"/><circle class="pt" cx="254.4" cy="126.1" r="4.5"/><circle class="pt" cx="276.2" cy="125.8" r="4.5"/><circle class="pt" cx="297.9" cy="126.6" r="4.5"/><circle class="pt" cx="319.7" cy="126.5" r="4.5"/><circle class="pt" cx="341.5" cy="126.3" r="4.5"/><text x="167.4" y="155.8" text-anchor="start">Learns each link</text><path class="ln dash" d="M58.5 99.2L80.3 99.0L102.1 99.4L123.8 99.3L145.6 99.1L167.4 99.1L189.1 99.2L210.9 99.2L232.6 99.2L254.4 99.2L276.2 99.3L297.9 99.0L319.7 99.2L341.5 99.2"/><text x="176.1" y="84.3" text-anchor="start">Fixed distance table</text></svg><figcaption class="src">Mean of ten runs. Transmit energy only, commands to the sensors not counted. Simulated.</figcaption><details><summary>The numbers as a table</summary><table><caption class="sr">Energy per delivered report, simulated</caption><thead><tr><th scope="col">Hour</th><th scope="col">Learns each link</th><th scope="col">Fixed table</th></tr></thead><tbody><tr><td>0</td><td>94.6 mJ</td><td>80.4 mJ</td></tr><tr><td>1</td><td>97.3 mJ</td><td>80.5 mJ</td></tr><tr><td>2</td><td>89.9 mJ</td><td>80.3 mJ</td></tr><tr><td>3</td><td>81.2 mJ</td><td>80.3 mJ</td></tr><tr><td>4</td><td>73.9 mJ</td><td>80.4 mJ</td></tr><tr><td>5</td><td>71.0 mJ</td><td>80.4 mJ</td></tr><tr><td>6</td><td>71.0 mJ</td><td>80.4 mJ</td></tr><tr><td>7</td><td>71.0 mJ</td><td>80.4 mJ</td></tr><tr><td>8</td><td>70.6 mJ</td><td>80.4 mJ</td></tr><tr><td>9</td><td>70.2 mJ</td><td>80.4 mJ</td></tr><tr><td>10</td><td>70.3 mJ</td><td>80.3 mJ</td></tr><tr><td>11</td><td>70.0 mJ</td><td>80.4 mJ</td></tr><tr><td>12</td><td>70.1 mJ</td><td>80.4 mJ</td></tr><tr><td>13</td><td>70.1 mJ</td><td>80.4 mJ</td></tr></tbody></table></details></figure>
+  </div>
+  <div class="grid flip">
+    <div class="words" data-rise><h2>Who uses what</h2><p>About 1,900 sensors leave the middle setting. Most move to LoRa, and 285 with weak links move to the toughest mode.</p></div>
+    <figure class="fig" data-rise><table><caption class="sr">Sensors on each mode, start and settled</caption><thead><tr><th scope="col">Mode</th><th scope="col">Energy per report</th><th scope="col">At the start</th><th scope="col">Settled</th></tr></thead><tbody><tr><td>LoRa SF7 to SF11</td><td>from 5.2 mJ</td><td>495</td><td>2,152</td></tr><tr><td>LR-FHSS DR9</td><td>99.9 mJ</td><td>4,505</td><td>2,563</td></tr><tr><td>LR-FHSS DR8</td><td>178.3 mJ</td><td>0</td><td>285</td></tr></tbody></table><figcaption class="src">20 bytes every 15 minutes, one simulated run.</figcaption></figure>
+  </div>
+  <div class="grid"><div class="words" data-rise><h2>Final-year research</h2><p>This is my individual research project, 2026. All of it is simulation so far.</p></div></div>
+</section>
+<section class="sheet" data-tone="laterite" aria-label="Next page">
+  <a class="next" href="projects.html"><span>Next</span><b>Projects</b></a>
+  <footer class="foot"><p class="links"><a href="mailto:thevindukalubowila123@gmail.com">thevindukalubowila123@gmail.com</a> <a href="https://www.linkedin.com/in/thevindu-kalubowila/">LinkedIn</a> <a href="https://github.com/ThevinduSK">GitHub</a> <a href="https://www.instagram.com/thevindu_05/">Instagram</a></p><p class="links"><a href="index.html#contact">All contact details</a> <a href="assets/Thevindu_Kalubowila_CV.pdf">CV (PDF)</a></p></footer>
+</section>
+</main>
+<p id="probe" aria-hidden="true"></p>
+</body>
+</html>
