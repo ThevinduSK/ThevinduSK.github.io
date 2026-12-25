@@ -39,7 +39,7 @@ vec3 colour(float l){ l=clamp(l,0.,1.)*4.; int i=int(min(floor(l),3.)); return m
 void main(){ vec2 c=q/EXT*.5+.5; float e=1./float(textureSize(hm,0).x),r=length(q),h=texture(hm,c).r;
   float hx=texture(hm,c+vec2(e,0)).r-texture(hm,c-vec2(e,0)).r,hy=texture(hm,c+vec2(0,e)).r-texture(hm,c-vec2(0,e)).r,k=scale/(4.*EXT*e);
   vec3 n=normalize(vec3(-hx*k,1.,hy*k)),l=normalize(vec3(sun.x,sun.z,-sun.y));
-  vec2 li=vec2(0.); for(int i=0;i<9;i++) li+=texture(lm,c+vec2(i%3-1,i/3-1)*e*1.3).rg; li/=9.;
+  vec2 li=vec2(0.); for(int i=0;i<9;i++) li+=texture(lm,c+vec2(i%3-1,i/3-1)*e*1.3).rg; li/=9.; li.r=mix(li.r,1.,smoothstep(.8,.99,r)); // shadows fade out before the rim, where the surface ends
   float flat_=l.y,amb=.42; float lit=(amb*mix(.6,1.,.5+.5*n.y)*li.g+max(dot(n,l),0.)*li.r*mix(.8,1.,li.g))/(amb+flat_);
   lit=lit<1.?mix(.2,1.,lit):1.+(1.-exp(-(lit-1.)*.9))*.75;
   float f=fwidth(r)+.0004,ring=0.; for(float i=1.;i<rings;i++) ring=max(ring,1.-smoothstep(f*.5,f*1.5,abs(r-i/rings)));
@@ -81,7 +81,7 @@ export class Relief {
     const r = await fetch(url); if (!r.ok) throw new Error(url);
     const img = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), w = img.width, h = img.height / layers;
     // read back once: the pointer label needs the levels too
-    const cv = new OffscreenCanvas(w, img.height), cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0); const px = cx.getImageData(0, 0, w, img.height).data, one = new Uint8Array(w * img.height); for (let i = 0; i < one.length; i++) one[i] = px[i * 4];
+    const cv = Object.assign(document.createElement('canvas'), { width: w, height: img.height }), cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0); const px = cx.getImageData(0, 0, w, img.height).data, one = new Uint8Array(w * img.height); for (let i = 0; i < one.length; i++) one[i] = px[i * 4];
     const gl = this.gl, texture = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, texture); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.R8, w, h, layers); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 0, w, h, layers, gl.RED, gl.UNSIGNED_BYTE, one);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.REPEAT); this.sets[name] = { texture, one, w, h }; this.key = '';
   }

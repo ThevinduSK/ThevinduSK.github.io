@@ -14,16 +14,17 @@
   <meta property="og:image" content="https://thevindusk.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" href="assets/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9da0520c">
+  <link rel="preload" href="assets/fonts/yaldevi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/abhaya-libre.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=1b83ac03">
   <script>document.documentElement.className = 'js'</script>
-  <script type="importmap">{"imports":{"./js/relief.js":"./js/relief.js?v=9da0520c"}}</script>
-  <script type="module" src="js/app.js?v=9da0520c" onerror="document.documentElement.className = 'flat'"></script>
+  <script type="importmap">{"imports":{"./js/relief.js":"./js/relief.js?v=1b83ac03"}}</script>
+  <script type="module" src="js/app.js?v=1b83ac03" onerror="document.documentElement.className = 'flat'"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="relief" aria-hidden="true"></canvas>
-<header class="bar" data-tone="marigold">
+<header class="bar top">
   <nav aria-label="Pages">
     <a class="mark" href="index.html">Thevindu Kalubowila</a>
     <a href="index.html">Home</a>
@@ -34,63 +35,43 @@
   </nav>
 </header>
 <main id="main">
-<section class="stage" data-set="radar" data-layer="1" data-tone="marigold" data-cam="wide" data-clear="radar team and Air Force">
+<section class="stage last" data-set="radar" data-layer="1" data-tone="marigold" data-cam="radar" data-clear="radar team and Air Force">
   <div class="hold">
-    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/research-1-n.webp"><img src="assets/stills/research-1.webp" width="1440" height="810" loading="lazy" alt="Radar echoes squeezed to sharp peaks."></picture>
-    <h1 class="big"><span class="l"><span>Research</span></span></h1>
-    <div class="say"><p>Three projects on radio links that have little to work with: weak echoes, one shared channel, or a battery that must last.</p><p class="jump"><a href="#radar">Pulsed-Doppler radar</a><a href="#mesh">LoRaWAN mesh</a><a href="#high-altitude">High-altitude platforms</a></p></div>
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="assets/stills/research-1-n.webp"><img src="assets/stills/research-1.webp" width="1440" height="810" loading="lazy" alt="Radar echoes squeezed to sharp peaks."></picture>
+    <div class="say"><h1>Research</h1><p>Three projects, all running now. The radar is with three classmates and the Sri Lanka Air Force, the mesh is with a lab at KAUST, and the high-altitude work is my own.</p><p>I’m interested in non-terrestrial networks, low-power IoT, and how a network shares out its resources.</p><p class="jump"><a href="#radar">Pulsed-Doppler radar</a><a href="#mesh">LoRaWAN mesh</a><a href="#high-altitude">High-altitude platforms</a></p></div>
+    <p class="cap">Radar echoes over one turn of the antenna. The stronger the echo, the higher the peak. Simulated.</p>
   </div>
 </section>
-<section class="stage last" id="radar" data-set="radar" data-layer="3" data-tone="marigold" data-cam="wide" data-clear="radar team and Air Force">
+<section class="tell" id="radar" data-set="radar" data-layer="3" data-tone="marigold" data-cam="radar" data-clear="radar team and Air Force">
+  <div class="say"><h2>Pulsed-Doppler radar</h2><p>Our final-year project, four of us with the Sri Lanka Air Force: a receiver, written in software, that finds aircraft among the echoes from the ground and tracks them.</p><p>My part is the signal source, the Doppler filter bank, the threshold, the recorded scenarios and the tracker.</p></div>
+  <p class="cap">After the Doppler filters, the targets stand clear.</p>
+</section>
+<section class="tell" data-set="radar" data-layer="5" data-tone="marigold" data-cam="tracks" aria-label="Radar results so far" data-clear="radar team and Air Force">
+  <div class="say"><p>On a simulated scene with six targets, four antenna turns gave 74 groups of detections, about 50 of them false. The tracker turned them into six tracks, five confirmed and one still tentative, with none false.</p><p>It isn’t real time yet: a burst arrives every 8.9&nbsp;ms and takes us 26.3&nbsp;ms to process. On the bench, a bladeRF has sent a different simulated scene from one antenna to another a few centimetres away, and the receiver found its six targets, missing the weakest now and then. We haven’t tried it on real aircraft.</p><p><a class="go" href="radar.html">The receiver, stage by stage</a></p></div>
+  <p class="cap">The six tracks.</p>
+</section>
+<section class="tell" id="mesh" data-set="mesh" data-layer="1" data-tone="haze" data-cam="mesh" data-clear="KAUST lab">
+  <div class="say"><h2>LoRaWAN mesh</h2><p>Gateways can relay sensor messages for each other by radio, so not every one of them needs internet. But a relay can’t hear while it transmits, and it loses whatever arrives then.</p><p>I’ve worked on this with the Communication Theory Lab at KAUST since November 2025. I set up a gateway testbed on ChirpStack Gateway Mesh, measured it over the air, and wrote a simulator to go with it.</p></div>
+  <p class="cap">One busy minute, simulated. Each ring is a device. The pits are messages lost while the relay was talking, 12&nbsp;of&nbsp;42.</p>
+</section>
+<section class="tell" data-set="mesh" data-layer="2" data-tone="haze" data-cam="mesh" aria-label="LoRaWAN mesh results so far" data-clear="KAUST lab">
+  <div class="say"><p>My scheduler learns when each device tends to speak, and forwards in the gaps. With ten devices sending at regular intervals, 40&nbsp;messages a minute, it lifts delivery from 71% to 97%. The price is delay: the median goes from 0.29 to 1.08&nbsp;seconds.</p><p>That’s in simulation, at about five times the legal 1% airtime. For a slower SF9 relay near the limit, the gain was under one point. What I’ve measured over the air is how fast an answer comes back. Through one relay, 783&nbsp;of&nbsp;789 replies took under a second. Through two, 29&nbsp;of&nbsp;560 did.</p><p><a class="go" href="mesh.html">Measurements and scheduler</a></p><p><a class="go" href="https://thevindusk.github.io/ChirpStack-Mesh-Analysis.github.io/">Poster page of the first phase</a></p></div>
+  <p class="cap">The same minute with the scheduler. One message is lost.</p>
+</section>
+<section class="tell" id="high-altitude" data-set="haps" data-layer="0" data-tone="high" data-cam="haps" data-clear="research supervisor">
+  <div class="say"><h2>High-altitude platforms</h2><p>One platform 30&nbsp;km up can serve 5,000&nbsp;sensors across 161&nbsp;km. Each sensor can use LoRa, which is short and cheap when the link is good, or <span class="nb">LR-FHSS</span>, which survives crowding but costs more energy. Distance alone is a poor guide to which one it needs.</p><p>This is my individual final-year research. I built the network simulator, and a controller that learns each link from the reports that arrive, then moves at most a tenth of the sensors each hour.</p></div>
+  <p class="cap">Energy per report across the area at the start, simulated. Nearly every sensor is on the same costly mode.</p>
+</section>
+<section class="tell" data-set="haps" data-layer="2" data-tone="high" data-cam="haps" aria-label="High-altitude results so far" data-clear="research supervisor">
+  <div class="say"><p>Once it settles, a delivered report costs 13% less energy than with a fixed distance table that has the same safety margin. Both deliver 95.5%.</p><p>That counts transmit energy only, not the commands sent down to the sensors, and all of it is simulation so far.</p><p><a class="go" href="high-altitude.html">How the network learns</a></p></div>
+  <p class="cap">The same area once the network has settled.</p>
+</section>
+<section class="stage next" data-set="link" data-layer="0" data-tone="laterite" data-cam="link">
   <div class="hold">
-    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/research-2-n.webp"><img src="assets/stills/research-2.webp" width="1440" height="810" loading="lazy" alt="Five clear peaks and some low clutter."></picture>
-    <h2 class="big"><span class="l"><span>Pulsed-Doppler</span></span> <span class="l"><span>radar</span></span></h2>
-    <div class="say"><p>A radar receiver written in software, from raw samples to tracks.</p></div>
-    <p class="result"><b>Six stages</b><span>from raw echo to track.<br>Simulated scene</span></p>
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="assets/stills/research-2-n.webp"><img src="assets/stills/research-2.webp" width="1440" height="810" loading="lazy" alt="Four broad mounds, one for each symbol."></picture>
+    <div class="say"><p class="cap">Next</p><h2><a href="projects.html">Projects</a></h2><p>A radio link that cleans up its own channel, three antennas, a traced city and a robot.</p></div>
+    <p class="links"><a href="mailto:thevindukalubowila123@gmail.com">Email</a> <a href="https://www.linkedin.com/in/thevindu-kalubowila/">LinkedIn</a> <a href="https://github.com/ThevinduSK">GitHub</a> <a href="https://www.instagram.com/thevindu_05/">Instagram</a> <a href="assets/Thevindu_Kalubowila_CV.pdf">CV (PDF)</a></p>
   </div>
-</section>
-<section class="tell" data-set="radar" data-layer="5" data-tone="marigold" data-cam="radarside" aria-label="Radar details" data-clear="radar team and Air Force">
-  <div data-rise><h3>The problem</h3><p>An aircraft’s echo arrives buried under echoes from the ground, and noise. The receiver has to find it, measure its speed, and follow it from one antenna turn to the next.</p></div>
-  <div data-rise><h3>The project</h3><p>Final-year group project, four people, with the Sri Lanka Air Force. It runs in GNU Radio and Python.</p></div>
-  <div data-rise><h3>My part</h3><p>The tagged signal source, the Doppler filter bank, the threshold, the recorded scenarios and the tracking.</p></div>
-  <div data-rise><p class="num">74 to 6</p><p>plots over four antenna turns became six tracks, five confirmed and one still tentative. None were false. Simulated scene.</p></div>
-  <div data-rise><p class="num">2.9 times</p><p>too slow for real time today. A burst arrives every 8.9 ms and takes 26.3 ms to process.</p></div>
-  <div data-rise><h3>Where it stands</h3><p>In a team bench test, a bladeRF sent simulated echoes between two antennas a few centimetres apart, and the receiver found all six targets. That test stops before the tracker. Real targets have not been tried.</p><p><a class="go" href="radar.html">The radar, stage by stage</a></p></div>
-</section>
-<section class="stage last" id="mesh" data-set="mesh" data-layer="1" data-tone="haze" data-cam="mesh" data-clear="KAUST lab">
-  <div class="hold">
-    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/research-3-n.webp"><img src="assets/stills/research-3.webp" width="1440" height="810" loading="lazy" alt="A disc with one ring per device. Pits mark messages that were lost."></picture>
-    <h2 class="big"><span class="l"><span>LoRaWAN</span></span> <span class="l"><span>mesh</span></span></h2>
-    <div class="say"><p>Gateways that pass messages on for each other where there is no internet.</p></div>
-    <p class="result"><b>12 of 42</b><span>messages lost in one busy minute,<br>because the relay was talking. Simulated</span></p>
-  </div>
-</section>
-<section class="tell" data-set="mesh" data-layer="2" data-tone="haze" data-cam="meshside" aria-label="LoRaWAN mesh details" data-clear="KAUST lab">
-  <div data-rise><h3>The problem</h3><p>A relay cannot hear while it transmits. Every message it passes on can cost it another one.</p></div>
-  <div data-rise><h3>The project</h3><p>Research with the Communication Theory Lab at KAUST since November 2025, on ChirpStack Gateway Mesh.</p></div>
-  <div data-rise><h3>What I do</h3><p>I set up the gateway testbed, measured it over the air, wrote the simulator, and designed a scheduler that forwards in the gaps between messages.</p></div>
-  <div data-rise><p class="num">71% to 97%</p><p>delivered at 40 messages a minute, from ten devices that send at regular intervals. Median delay goes from 0.29 s to 1.08 s. Simulated.</p></div>
-  <div data-rise><p class="num">783 of 789</p><p>replies that came back through one relay took under a second. Through two relays, 29 of 560. Measured over the air at the fastest setting, SF7.</p></div>
-  <div data-rise><h3>Where it stands</h3><p>The scheduler has only run in simulation. At the legal 1% airtime the gain is about one point.</p><p><a class="go" href="mesh.html">Measurements and scheduler</a></p></div>
-</section>
-<section class="stage last" id="high-altitude" data-set="haps" data-layer="0" data-tone="high" data-cam="haps" data-clear="research supervisor">
-  <div class="hold">
-    <picture class="still"><source media="(max-width: 900px)" srcset="assets/stills/research-4-n.webp"><img src="assets/stills/research-4.webp" width="1440" height="810" loading="lazy" alt="Most of the disc stands at one height: nearly every sensor uses the same costly mode."></picture>
-    <h2 class="big"><span class="l"><span>High-altitude</span></span> <span class="l"><span>platforms</span></span></h2>
-    <div class="say"><p>One platform 30 km up, serving 5,000 sensors on the ground.</p></div>
-    <p class="result"><b>161 km</b><span>across the area served.<br>Height is energy per report. Simulated</span></p>
-  </div>
-</section>
-<section class="tell" data-set="haps" data-layer="2" data-tone="high" data-cam="hapsside" aria-label="High-altitude details" data-clear="research supervisor">
-  <div data-rise><h3>The problem</h3><p>Each sensor can use LoRa, which is short and cheap, or LR-FHSS, which survives crowding but costs more energy. Distance alone is a poor guide to which one a sensor needs.</p></div>
-  <div data-rise><h3>The project</h3><p>My individual final-year research, 2026.</p></div>
-  <div data-rise><h3>What I do</h3><p>I built the network simulator, and a controller that learns each link from the reports that arrive, then moves at most a tenth of the sensors each hour.</p></div>
-  <div data-rise><p class="num">13% less</p><p>energy per delivered report than a fixed distance table with the same margin. Both deliver 95.5%. Simulated.</p></div>
-  <div data-rise><h3>Where it stands</h3><p>All simulation so far. It counts transmit energy only, not the commands sent to the sensors.</p><p><a class="go" href="high-altitude.html">How the network learns</a></p></div>
-</section>
-<section class="sheet" data-tone="laterite" aria-label="Next page">
-  <a class="next" href="projects.html"><span>Next</span><b>Projects</b></a>
-  <footer class="foot"><p class="links"><a href="mailto:thevindukalubowila123@gmail.com">thevindukalubowila123@gmail.com</a> <a href="https://www.linkedin.com/in/thevindu-kalubowila/">LinkedIn</a> <a href="https://github.com/ThevinduSK">GitHub</a> <a href="https://www.instagram.com/thevindu_05/">Instagram</a></p><p class="links"><a href="index.html#contact">All contact details</a> <a href="assets/Thevindu_Kalubowila_CV.pdf">CV (PDF)</a></p></footer>
 </section>
 </main>
 <p id="probe" aria-hidden="true"></p>

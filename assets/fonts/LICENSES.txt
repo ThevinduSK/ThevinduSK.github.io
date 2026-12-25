@@ -1,9 +1,18 @@
-===== Special Gothic =====
-Copyright 2023 The Special Gothic Project Authors (https://github.com/AlistairMcCready/Special-Gothic/)
+Both fonts are cut down from the versions on Google Fonts to the letters this site uses.
+Both are licensed under the SIL Open Font License, Version 1.1, copied below.
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+===== Yaldevi =====
+Copyright 2021 The Yaldevi Project Authors (https://github.com/mooniak/yaldevi-font)
+Drawn by Sol Matas, Rajitha Manaperi and Kosala Senevirathne at Mooniak, Colombo.
+Changed here: weights 400 to 700 only, Latin plus the letters of one Sinhala greeting, and one
+ligature corrected so that the long "o" in the greeting is spelled right.
+
+===== Abhaya Libre =====
+Copyright (c) 1996-2015 Pushpananda Ekanayake
+Copyright (c) 2015 Sol Matas
+Copyright (c) 2015 Mooniak
+Abhaya is a trademark of Pushpananda Ekanayake.
+Changed here: the Medium weight only, Latin letters only.
 
 
 -----------------------------------------------------------
