@@ -228,6 +228,12 @@ read(); fit(); const back = history.state?.top; if (back) scrollTo({ top: back, 
 measure(); flow = scrollY; nav.classList.toggle('top', scrollY < 30); intro = { at: performance.now(), ms: 2280 }; if (!history.state) history.replaceState({ top: scrollY }, ''); wake();
 window.__site = { get state() { return { place: place(flow), spin: turned(flow), yaw: shown?.yaw, set: shown?.set, layer: shown?.a, gain: shown?.gain, tone: shown?.tone, intro: !!intro, awake, gl: !!relief, loaded: Object.keys(relief?.sets || {}) }; }, get relief() { return relief; } }; // for the checks and tools/stills.mjs
 
+// ---- the boxes over the tools stay inside the window ---------------------------------
+for (const type of ['pointerover', 'focusin']) document.addEventListener(type, e => {
+  const li = e.target.closest?.('.kit li'), box = li?.querySelector('.tip'); if (!box) return; const r = li.getBoundingClientRect(), mid = r.left + r.width / 2, half = box.offsetWidth / 2, edge = 14;
+  box.style.setProperty('--shift', `${Math.round(clamp(0, edge + half - mid, innerWidth - edge - half - mid))}px`);
+});
+
 // ---- reading a value off a chart ----------------------------------------------
 document.addEventListener('pointermove', e => {
   const svg = e.target.closest?.('svg[data-read]'); document.querySelectorAll('.read').forEach(g => g.ownerSVGElement !== svg && g.remove()); if (!svg) return;

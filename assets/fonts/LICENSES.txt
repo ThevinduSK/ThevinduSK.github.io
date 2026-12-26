@@ -1,5 +1,5 @@
-Both fonts are cut down from the versions on Google Fonts to the letters this site uses.
-Both are licensed under the SIL Open Font License, Version 1.1, copied below.
+These fonts are cut down from the versions on Google Fonts to the letters this site uses.
+All are licensed under the SIL Open Font License, Version 1.1, copied below.
 
 ===== Yaldevi =====
 Copyright 2021 The Yaldevi Project Authors (https://github.com/mooniak/yaldevi-font)
@@ -13,6 +13,14 @@ Copyright (c) 2015 Sol Matas
 Copyright (c) 2015 Mooniak
 Abhaya is a trademark of Pushpananda Ekanayake.
 Changed here: the Medium weight only, Latin letters only.
+
+===== Mukta Malar (hello-tamil.woff2) =====
+Copyright (c) 2016, Ek Type. All rights reserved.
+Only the letters of one Tamil greeting, SemiBold.
+
+===== Noto Sans JP and Noto Sans SC (hello-japanese.woff2, hello-chinese.woff2) =====
+(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Only the letters of one Japanese and one Chinese greeting, weight 600.
 
 
 -----------------------------------------------------------
